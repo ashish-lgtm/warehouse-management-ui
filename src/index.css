@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Industrial / clean palette: graphite chrome, steel-blue
+ * primary actions and safety-amber highlights. Occupancy colours are always
+ * paired with a text label and a pattern so colour is never the only cue.
+ */
+:root {
+    --wms-bg: #eef1f4;
+    --wms-surface: #ffffff;
+    --wms-surface-muted: #f6f8fa;
+    --wms-border: #d6dce2;
+    --wms-border-strong: #b4bfca;
+    --wms-ink: #16202a;
+    --wms-ink-muted: #5a6876;
+    --wms-ink-subtle: #8593a1;
+
+    --wms-chrome: #1b232c;
+    --wms-chrome-raised: #26313c;
+    --wms-chrome-ink: #c5d0da;
+    --wms-chrome-ink-strong: #ffffff;
+
+    --wms-primary: #1d5a85;
+    --wms-primary-hover: #174a6e;
+    --wms-primary-soft: #e3eef6;
+    --wms-accent: #f0b429;
+    --wms-accent-ink: #3d2c00;
+
+    --wms-free: #1e7d46;
+    --wms-free-soft: #e3f4ea;
+    --wms-free-border: #8fcca8;
+    --wms-occupied: #b8332a;
+    --wms-occupied-soft: #fbe8e6;
+    --wms-occupied-border: #e5a39d;
+    --wms-transfer: #8a5a00;
+    --wms-transfer-soft: #fff3d1;
+    --wms-transfer-border: #e6b84a;
+
+    --wms-success: #1e7d46;
+    --wms-success-soft: #e3f4ea;
+    --wms-danger: #b8332a;
+    --wms-danger-soft: #fbe8e6;
+    --wms-warning: #8a5a00;
+    --wms-warning-soft: #fff3d1;
+    --wms-info: #1d5a85;
+    --wms-info-soft: #e3eef6;
+
+    --wms-chart-occupied: #b8332a;
+    --wms-chart-free: #1e7d46;
+    --wms-chart-grid: #d6dce2;
+}
+
+/*
+ * Dark theme overrides. Same semantic tokens, darker surfaces and softer
+ * status fills so occupancy colours stay readable on charcoal backgrounds.
+ */
+html.dark,
+html[data-theme='dark'] {
+    --wms-bg: #0f1419;
+    --wms-surface: #1a222b;
+    --wms-surface-muted: #222c37;
+    --wms-border: #334050;
+    --wms-border-strong: #4a5b6d;
+    --wms-ink: #e8eef4;
+    --wms-ink-muted: #9aabbc;
+    --wms-ink-subtle: #6f8296;
+
+    --wms-chrome: #0b1015;
+    --wms-chrome-raised: #151c24;
+    --wms-chrome-ink: #a8b6c4;
+    --wms-chrome-ink-strong: #ffffff;
+
+    --wms-primary: #5ba3d4;
+    --wms-primary-hover: #7bb6dc;
+    --wms-primary-soft: #1a3348;
+    --wms-accent: #f0b429;
+    --wms-accent-ink: #1a1400;
+
+    --wms-free: #3dba72;
+    --wms-free-soft: #163526;
+    --wms-free-border: #2f7a4f;
+    --wms-occupied: #e5736b;
+    --wms-occupied-soft: #3a1d1b;
+    --wms-occupied-border: #8f4540;
+    --wms-transfer: #f0b429;
+    --wms-transfer-soft: #3a2d0e;
+    --wms-transfer-border: #a07a20;
+
+    --wms-success: #3dba72;
+    --wms-success-soft: #163526;
+    --wms-danger: #e5736b;
+    --wms-danger-soft: #3a1d1b;
+    --wms-warning: #f0b429;
+    --wms-warning-soft: #3a2d0e;
+    --wms-info: #5ba3d4;
+    --wms-info-soft: #1a3348;
+
+    --wms-chart-occupied: #e5736b;
+    --wms-chart-free: #3dba72;
+    --wms-chart-grid: #334050;
+}
+
+@theme inline {
+    --color-bg: var(--wms-bg);
+    --color-surface: var(--wms-surface);
+    --color-surface-muted: var(--wms-surface-muted);
+    --color-border: var(--wms-border);
+    --color-border-strong: var(--wms-border-strong);
+    --color-ink: var(--wms-ink);
+    --color-ink-muted: var(--wms-ink-muted);
+    --color-ink-subtle: var(--wms-ink-subtle);
+    --color-chrome: var(--wms-chrome);
+    --color-chrome-raised: var(--wms-chrome-raised);
+    --color-chrome-ink: var(--wms-chrome-ink);
+    --color-chrome-ink-strong: var(--wms-chrome-ink-strong);
+    --color-primary: var(--wms-primary);
+    --color-primary-hover: var(--wms-primary-hover);
+    --color-primary-soft: var(--wms-primary-soft);
+    --color-accent: var(--wms-accent);
+    --color-accent-ink: var(--wms-accent-ink);
+    --color-free: var(--wms-free);
+    --color-free-soft: var(--wms-free-soft);
+    --color-free-border: var(--wms-free-border);
+    --color-occupied: var(--wms-occupied);
+    --color-occupied-soft: var(--wms-occupied-soft);
+    --color-occupied-border: var(--wms-occupied-border);
+    --color-transfer: var(--wms-transfer);
+    --color-transfer-soft: var(--wms-transfer-soft);
+    --color-transfer-border: var(--wms-transfer-border);
+    --color-success: var(--wms-success);
+    --color-success-soft: var(--wms-success-soft);
+    --color-danger: var(--wms-danger);
+    --color-danger-soft: var(--wms-danger-soft);
+    --color-warning: var(--wms-warning);
+    --color-warning-soft: var(--wms-warning-soft);
+    --color-info: var(--wms-info);
+    --color-info-soft: var(--wms-info-soft);
+
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+    html,
+    body,
+    #root {
+        min-height: 100%;
+    }
+
+    body {
+        @apply bg-bg font-sans text-ink antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--wms-primary);
+        outline-offset: 2px;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer utilities {
+    /* Diagonal hatching used on occupied cells (non-colour cue). */
+    .pattern-occupied {
+        background-image: repeating-linear-gradient(
+            135deg,
+            transparent 0 6px,
+            color-mix(in srgb, var(--wms-occupied) 12%, transparent) 6px 8px
+        );
+    }
+
+    /* Hazard striping used on the transfer point (non-colour cue). */
+    .pattern-transfer {
+        background-image: repeating-linear-gradient(
+            45deg,
+            color-mix(in srgb, var(--wms-accent) 30%, transparent) 0 8px,
+            transparent 8px 16px
+        );
+    }
+}
