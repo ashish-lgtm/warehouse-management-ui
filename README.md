@@ -5,6 +5,17 @@ storage rack: live warehouse map, pallet load/unload, shuttle status, auditor
 dashboard and user administration. It talks to the Django REST API described
 in `../API_CONTRACT.md`.
 
+## Hosted demo
+
+| | URL |
+| --- | --- |
+| UI | https://warehouse-management-ui-rosy.vercel.app |
+| API | https://wms-api-m33h.onrender.com |
+| Health | https://wms-api-m33h.onrender.com/health/ |
+
+Demo accounts are supplied on the Google Form only (not stored in this repo).
+The free Render API may cold-start after idle (~1 minute).
+
 ## Requirements
 
 - **Node.js 20 or newer** (see `.nvmrc`; tested on Node 20 and 24)
